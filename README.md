@@ -1,36 +1,95 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MAZZLE — Daily Maze Puzzle Game
 
-## Getting Started
+> *Get lost every day.*
 
-First, run the development server:
+A cozy, charming daily maze puzzle game built with Next.js 14. New maze every day, same for all players (seeded by date).
+
+## Quick Start
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Deploy to Vercel
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+# Install Vercel CLI
+npm i -g vercel
 
-## Learn More
+# Deploy
+vercel --prod
+```
 
-To learn more about Next.js, take a look at the following resources:
+Or connect your GitHub repo to Vercel dashboard for automatic deploys.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Tech Stack
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Framework:** Next.js 14 with App Router
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS + custom CSS animations
+- **Fonts:** Fredoka One + Nunito (Google Fonts)
+- **Storage:** localStorage (no database needed)
+- **Ads:** AdSense-ready placeholder components
+- **Payments:** Stripe-ready placeholder (MAZZLE+)
 
-## Deploy on Vercel
+## Pages
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| Route | Description |
+|-------|-------------|
+| `/` | Home — logo, countdown, main nav |
+| `/play` | Difficulty select + achievement mode |
+| `/maze` | Game screen (NO ADS) |
+| `/leaderboard` | Daily leaderboard with mock data |
+| `/how-to-play` | Illustrated guide cards |
+| `/pro` | MAZZLE+ upgrade page |
+| `/stats` | Personal stats from localStorage |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Monetization Setup
+
+### AdSense
+Replace placeholder components with real AdSense code in:
+- `src/components/AdBanner.tsx`
+- `src/components/AdRewarded.tsx`
+
+Ads only appear on:
+- Home screen (bottom banner only)
+- Leaderboard page (bottom banner only)
+- Completion screen (optional rewarded replay — player-initiated only)
+
+**MAZZLE+ users see zero ads.**
+
+### Stripe (MAZZLE+)
+Replace the mock purchase in `src/components/MazzlePlusButton.tsx` with real Stripe.
+
+Price: $0.99 one-time. Set `mazzle_plus: true` in localStorage on successful payment.
+
+## Maze Generation
+
+- Algorithm: Recursive Backtracker (DFS)
+- Post-processing: Removes 15-20% of interior walls to create loops and alternate routes
+- Seeded with today's date so all players get the same maze daily
+- Practice replays use a different seed
+
+## Seasonal Themes
+
+Auto-detected from date:
+- Feb 1-14: Mazzletine's Day (hearts)
+- Mar 17: St. Mazzle's Day (shamrocks)
+- Jun 19: Mazzleteenth (stars)
+- Nov 20-28: Mazzlegiving (leaves)
+- Dec 1-26: Mazzle Christmas (snowflakes)
+
+## Philosophy
+
+Player-first always:
+- No ads during gameplay. Ever.
+- No energy systems. No paywalls. No pay-to-win.
+- One optional $0.99 upgrade for genuine extras.
+- Rewarded ads are opt-in only.
+
+---
+
+Built with love. Get lost!
